@@ -1,0 +1,99 @@
+<div class="order-confirmation-container">
+  <header class="order-confirmation-header">
+    <h2>Order Confirmation</h2>
+  </header>
+
+  @if (!cartSummary) {
+    <div class="loading-message">
+      <p>Loading cart details...</p>
+    </div>
+  } @else {
+    <section class="order-details-section">
+      <h3>Order from {{ cartSummary.restaurantName }}</h3>
+      <div class="bill-details">
+        <div class="bill-header">
+          <span>Item</span>
+          <span>Qty</span>
+          <span>Price</span>
+        </div>
+        @for (item of cartSummary.items; track item.id) {
+          <div class="bill-item">
+            <span>{{ item.name }}</span>
+            <span>{{ item.quantity }}</span>
+            <span>{{ item.subTotal | currency:'INR':'symbol':'1.2-2' }}</span>
+          </div>
+        }
+        <div class="bill-total">
+          <strong>Subtotal:</strong> <span>{{ cartSummary.totalPrice | currency:'INR':'symbol':'1.2-2' }}</span>
+        </div>
+        @if (appliedCoupon) {
+          <div class="bill-discount">
+            <strong>Discount ({{ appliedCoupon.code }}):</strong> <span>-{{ appliedCoupon.discountAmount | currency:'INR':'symbol':'1.2-2' }}</span>
+          </div>
+          <div class="bill-final-total">
+            <strong>Total after discount:</strong> <span>{{ totalAfterCoupon | currency:'INR':'symbol':'1.2-2' }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="address-selection-section">
+      <h3>Delivery Address</h3>
+      @if (addresses.length === 0) {
+        <p class="no-addresses">No addresses found. Please add one in your profile.</p>
+        <app-button routerLink="/user/profile" color="secondary">Add Address</app-button>
+      } @else {
+        <div class="address-tabs">
+          @for (address of addresses; track address.id) {
+            <div class="address-tab" [class.active]="selectedAddressId === address.id" (click)="selectedAddressId = address.id">
+              <h4>{{ address.label }}</h4>
+              <p>{{ address.line }}</p>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="coupon-section">
+      <h3>Apply Coupon</h3>
+      <div class="coupon-input-group">
+        <input type="text" [(ngModel)]="couponCode" placeholder="Enter coupon code" class="form-control">
+        <app-button (onClick)="applyCoupon()" color="primary">Apply</app-button>
+      </div>
+      @if (appliedCoupon) {
+        <p class="coupon-applied-message">Coupon '{{ appliedCoupon.code }}' applied! You saved {{ appliedCoupon.discountAmount | currency:'INR':'symbol':'1.2-2' }}.</p>
+      }
+
+      <div class="available-coupons">
+        <h4>Available Coupons</h4>
+        @for (coupon of availableCoupons; track coupon.id) {
+          <div class="coupon-card" (click)="selectCoupon(coupon)">
+            <div class="coupon-code">{{ coupon.code }}</div>
+            <div class="coupon-details">
+              <p>{{ coupon.discountType }} off {{ coupon.discountAmount | currency:'INR':'symbol':'1.2-2' }}</p>
+              <p>Min order: {{ coupon.minOrderAmount | currency:'INR':'symbol':'1.2-2' }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="payment-method-section">
+      <h3>Payment Method</h3>
+      <div class="payment-options">
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="cod" [(ngModel)]="selectedPaymentMethod">
+          Cash on Delivery
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="online" [(ngModel)]="selectedPaymentMethod">
+          Online Payment
+        </label>
+      </div>
+    </section>
+
+    <div class="confirm-order-button-container">
+      <app-button (onClick)="placeOrder()" color="primary">Confirm Order</app-button>
+    </div>
+  }
+</div>

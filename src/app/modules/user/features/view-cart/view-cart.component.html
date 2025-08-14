@@ -1,0 +1,32 @@
+<div class="view-cart-container">
+  <header class="view-cart-header">
+    <h2>Your Shopping Cart</h2>
+  </header>
+
+  @if (cartSummaries.length === 0) {
+    <div class="no-cart-items">
+      <p>Your cart is empty.</p>
+    </div>
+  } @else {
+    @for (cartSummary of cartSummaries; track cartSummary.restaurantId) {
+      <section class="cart-summary-card">
+        <h3>{{ cartSummary.restaurantName }}</h3>
+        <div class="cart-items-list">
+          @for (item of cartSummary.items; track item.id) {
+            <div class="cart-item">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-quantity">x{{ item.quantity }}</span>
+              <span class="item-price">{{ item.subTotal | currency:'INR':'symbol':'1.2-2' }}</span>
+            </div>
+          }
+        </div>
+        <div class="cart-total">
+          <strong>Total:</strong> <span class="total-price">{{ cartSummary.totalPrice | currency:'INR':'symbol':'1.2-2' }}</span>
+        </div>
+        <div class="checkout-button-container">
+          <app-button (onClick)="checkout(cartSummary.restaurantId)" color="primary">Checkout</app-button>
+        </div>
+      </section>
+    }
+  }
+</div>

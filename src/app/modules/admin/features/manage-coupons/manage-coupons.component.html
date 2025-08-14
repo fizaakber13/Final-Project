@@ -1,0 +1,106 @@
+<div class="manage-coupons-container">
+  <h2>Manage Coupons</h2>
+
+  <div class="coupon-form-section">
+    <h3>{{ selectedCoupon ? 'Edit Coupon' : 'Add New Coupon' }}</h3>
+    <form (ngSubmit)="selectedCoupon ? updateCoupon() : addCoupon()">
+      <div class="form-group">
+        <label for="code">Code:</label>
+        <input type="text" id="code" name="code" [(ngModel)]="newCoupon.code" required>
+      </div>
+      <div class="form-group">
+        <label for="discountAmount">Discount Amount:</label>
+        <input type="number" id="discountAmount" name="discountAmount" [(ngModel)]="newCoupon.discountAmount" required step="0.01">
+      </div>
+      <div class="form-group">
+        <label for="discountType">Discount Type:</label>
+        <select id="discountType" name="discountType" [(ngModel)]="newCoupon.discountType" required>
+          <option *ngFor="let type of discountTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="condition">Condition:</label>
+        <input type="text" id="condition" name="condition" [(ngModel)]="newCoupon.condition">
+      </div>
+      <div class="form-group">
+        <label for="minOrderAmount">Min Order Amount:</label>
+        <input type="number" id="minOrderAmount" name="minOrderAmount" [(ngModel)]="newCoupon.minOrderAmount" step="0.01">
+      </div>
+      <div class="form-group">
+        <label for="expirationDate">Expiration Date:</label>
+        <input type="date" id="expirationDate" name="expirationDate" [(ngModel)]="newCoupon.expirationDate">
+      </div>
+      <div class="form-group">
+        <label for="isActive">Is Active:</label>
+        <input type="checkbox" id="isActive" name="isActive" [(ngModel)]="newCoupon.isActive">
+      </div>
+      <div class="form-actions">
+        <app-button type="submit">{{ selectedCoupon ? 'Update Coupon' : 'Add Coupon' }}</app-button>
+        <app-button type="button" (onClick)="clearForm()" color="secondary">Clear Form</app-button>
+      </div>
+    </form>
+  </div>
+
+  <div class="coupon-list-section">
+    <div class="search-section">
+      <input type="text" [ngModel]="searchTerm" (ngModelChange)="onSearchTermChange($event)" placeholder="Search coupons by code or condition">
+    </div>
+    <h3>All Coupons</h3>
+    <div *ngIf="coupons.length === 0; else couponTable" class="no-coupons">
+      <p>No coupons found. Add a new one!</p>
+    </div>
+    <ng-template #couponTable>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Discount</th>
+            <th>Type</th>
+            <th>Condition</th>
+            <th>Min Order</th>
+            <th>Expires</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let coupon of coupons">
+            <td>{{ coupon.id }}</td>
+            <td>{{ coupon.code }}</td>
+            <td>{{ coupon.discountAmount }}</td>
+            <td>{{ coupon.discountType }}</td>
+            <td>{{ coupon.condition }}</td>
+            <td>{{ coupon.minOrderAmount }}</td>
+            <td>{{ coupon.expirationDate | date:'shortDate' }}</td>
+            <td>{{ coupon.isActive ? 'Yes' : 'No' }}</td>
+            <td class="table-actions">
+              <app-button (onClick)="editCoupon(coupon)" color="primary">Edit</app-button>
+              <app-button (onClick)="deleteCoupon(coupon.id)" color="secondary">Delete</app-button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-template>
+
+    <div class="pagination-controls">
+      <label for="pageSize">Items per page:</label>
+      <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange(pageSize)">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+      </select>
+
+      <app-button (onClick)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">Previous</app-button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <app-button (onClick)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">Next</app-button>
+      <span>Total items: {{ totalCount }}</span>
+    </div>
+
+  </div>
+</div>
+
+<app-info-dialog *ngIf="showInfoDialog" 
+                 [title]="infoDialogTitle" 
+                 [message]="infoDialogMessage" 
+                 (close)="closeInfoDialog()"></app-info-dialog>

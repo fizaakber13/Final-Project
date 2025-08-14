@@ -1,0 +1,53 @@
+<div class="customer-dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Welcome, Customer!</h1>
+      <p class="typewriter">Ready to order your next delicious meal?</p>
+    </div>
+    <img src="assets/welcome-food-animation.gif" alt="Food Animation" class="welcome-food-gif">
+  </header>
+
+  <section class="dashboard-section browse-restaurants">
+    <h2>Browse Your Favorite Restaurants</h2>
+    <p class="section-subtitle">Discover delicious meals from the best restaurants in your area.</p>
+    <div class="restaurant-grid">
+      <!-- Restaurant Card 1 -->
+      <div class="restaurant-card">
+        <img src="assets/restaurant1.jpg" alt="Restaurant Image" class="restaurant-image">
+        <div class="restaurant-info">
+          <h3>The Pizza Palace</h3>
+          <p>Authentic Italian Pizza</p>
+        </div>
+      </div>
+      <!-- Restaurant Card 2 -->
+      <div class="restaurant-card">
+        <img src="assets/restaurant2.jpg" alt="Restaurant Image" class="restaurant-image">
+        <div class="restaurant-info">
+          <h3>Sushi Central</h3>
+          <p>Fresh & Delicious Sushi</p>
+        </div>
+      </div>
+      <!-- Restaurant Card 3 -->
+      <div class="restaurant-card">
+        <img src="assets/restaurant3.jpg" alt="Restaurant Image" class="restaurant-image">
+        <div class="restaurant-info">
+          <h3>Burger Barn</h3>
+          <p>Gourmet Burgers & Fries</p>
+        </div>
+      </div>
+    </div>
+    <div class="browse-button-container">
+        <a routerLink="/user/browse-restaurants" class="browse-restaurants-button">View All Restaurants</a>
+    </div>
+  </section>
+
+  <section class="dashboard-section recent-orders">
+    <h2>Your Recent Orders</h2>
+    <div class="order-list">
+      <p>No recent orders found. Start ordering now!</p>
+      <!-- In a real app, this would be an *ngFor loop displaying order cards -->
+    </div>
+    <a routerLink="/user/view-orders" class="view-all-link">View All Orders</a>
+  </section>
+</div>
+<app-footer></app-footer>

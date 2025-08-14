@@ -1,0 +1,79 @@
+<div class="manage-users-container">
+  <h2>Manage Users</h2>
+
+  <div class="search-section">
+    <input type="text" [ngModel]="searchTerm" (ngModelChange)="onSearchTermChange($event)" placeholder="Search users by name or email">
+  </div>
+
+  <div class="user-form-section" *ngIf="selectedUser">
+    <h3>Edit User</h3>
+    <form (ngSubmit)="updateUser()">
+      <div class="form-group">
+        <label for="userId">ID:</label>
+        <input type="text" id="userId" name="userId" [(ngModel)]="selectedUser.id" disabled>
+      </div>
+      <div class="form-group">
+        <label for="userName">Name:</label>
+        <input type="text" id="userName" name="userName" [(ngModel)]="selectedUser.name" required>
+      </div>
+      <div class="form-group">
+        <label for="userEmail">Email:</label>
+        <input type="email" id="userEmail" name="userEmail" [(ngModel)]="selectedUser.email" required>
+      </div>
+      <div class="form-actions">
+        <app-button type="submit">Update User</app-button>
+        <app-button type="button" (onClick)="clearForm()" color="secondary">Clear</app-button>
+      </div>
+    </form>
+  </div>
+
+  <div class="user-list-section">
+    <h3>All Users</h3>
+    <div *ngIf="users.length === 0; else userTable" class="no-users">
+      <p>No users found.</p>
+    </div>
+    <ng-template #userTable>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td class="table-actions">
+              <app-button (onClick)="editUser(user)" color="primary">Edit</app-button>
+              <app-button (onClick)="deleteUser(user.id)" color="secondary">Delete</app-button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-template>
+
+    <div class="pagination-controls">
+      <label for="pageSize">Items per page:</label>
+      <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange(pageSize)">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+      </select>
+
+      <app-button (onClick)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">Previous</app-button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <app-button (onClick)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">Next</app-button>
+      <span>Total items: {{ totalCount }}</span>
+    </div>
+
+  </div>
+</div>
+
+<app-info-dialog *ngIf="showInfoDialog" 
+                 [title]="infoDialogTitle" 
+                 [message]="infoDialogMessage" 
+                 (close)="closeInfoDialog()"></app-info-dialog>

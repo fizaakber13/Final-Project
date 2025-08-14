@@ -1,0 +1,31 @@
+<div class="input-layout">
+  <label [for]="id">
+    {{ placeholder }}
+    @if (required) {
+      <span class="required">*</span>
+    }
+  </label>
+
+  <input
+    [type]="type"
+    [id]="id"
+    [name]="name"
+    [placeholder]="placeholder"
+    [required]="required"
+    [formControl]="input"
+  />
+
+  @if (input.invalid && (input.dirty || input.touched)) {
+    <div class="error-messages">
+      @if (input.errors?.required) {
+        <div>This field is required.</div>
+      }
+      @if (input.errors?.minlength) {
+        <div>Password must be at least 6 characters long.</div>
+      }
+      @if (input.errors?.maxlength) {
+        <div>Password cannot be more than 20 characters long.</div>
+      }
+    </div>
+  }
+

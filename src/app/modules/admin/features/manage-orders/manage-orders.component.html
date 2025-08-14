@@ -1,0 +1,74 @@
+<div class="manage-orders-container">
+  <header>
+    <h2>Manage Orders</h2>
+  </header>
+
+  <div class="order-list-section">
+    <h3>All Orders</h3>
+    <div *ngIf="orders.length === 0; else orderTable" class="no-orders">
+      <p>No orders found.</p>
+    </div>
+    <ng-template #orderTable>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Restaurant ID</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Address</th>
+            <th>Payment</th>
+            <th>Items</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.userId }}</td>
+            <td>{{ order.restaurantId }}</td>
+            <td>{{ order.orderDate | date:'shortDate' }}</td>
+            <td>{{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.address }}</td>
+            <td>{{ order.paymentMethod }}</td>
+            <td>
+              <ul>
+                <li *ngFor="let item of order.orderItems">
+                  {{ item.quantity }} x {{ item.menuItemName }} ({{ item.unitPrice | currency:'INR':'symbol':'1.2-2' }})
+                </li>
+              </ul>
+            </td>
+            <td class="table-actions">
+              <select [(ngModel)]="order.status" (change)="onStatusChange(order)">
+                <option *ngFor="let status of orderStatuses" [value]="status">{{ status }}</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-template>
+
+    <div class="pagination-controls">
+      <label for="pageSize">Items per page:</label>
+      <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange(pageSize)">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+      </select>
+
+      <app-button (onClick)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">Previous</app-button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <app-button (onClick)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">Next</app-button>
+      <span>Total items: {{ totalCount }}</span>
+    </div>
+
+  </div>
+</div>
+
+<app-info-dialog *ngIf="showInfoDialog" 
+                 [title]="infoDialogTitle" 
+                 [message]="infoDialogMessage" 
+                 (close)="closeInfoDialog()"></app-info-dialog>

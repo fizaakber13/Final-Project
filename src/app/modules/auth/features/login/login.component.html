@@ -1,0 +1,51 @@
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <app-input-layout
+    [input]="loginForm.get('userId')"
+    type="text"
+    placeholder="Email"
+    id="userId"
+    name="userId"
+    [required]="true"
+  ></app-input-layout>
+
+ 
+
+  @if (isSendingOtp) {
+    <p class="sending-otp-message">Sending OTP...</p>
+  }
+
+  @if (!showOtpInput) {
+    <div class="form-actions">
+      <app-button (click)="sendOtp()" [disabled]="isSendingOtp">Send OTP</app-button>
+    </div>
+  }
+
+  @if (showOtpInput) {
+    <div>
+      <app-input-layout
+        [input]="loginForm.get('otp')"
+        type="text"
+        placeholder="OTP"
+        id="otp"
+        name="otp"
+        [required]="true"
+      ></app-input-layout>
+      <div class="form-actions">
+        <app-button type="submit">Login</app-button>
+      </div>
+    </div>
+  }
+
+  <p class="switch-auth">
+    Don't have an account?
+    <a routerLink="/auth/register">Register here</a>
+  </p>
+</form>
+
+@if (showInfoDialog) {
+  <app-info-dialog
+    [title]="infoDialogTitle"
+    [message]="infoDialogMessage"
+    (close)="onCloseDialog()"
+  ></app-info-dialog>
+}

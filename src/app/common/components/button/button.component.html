@@ -1,0 +1,11 @@
+<button
+  [disabled]="disabled"
+  [type]="type"
+  [ngClass]="{
+    'btn-primary': color === 'primary',
+    'btn-secondary': color === 'secondary'
+  }"
+  (click)="onClick.emit($event)"
+>
+  <ng-content></ng-content>
+</button>

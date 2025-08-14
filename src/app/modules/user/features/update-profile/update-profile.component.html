@@ -1,0 +1,78 @@
+<div class="profile-container">
+  <header class="update-profile-header">
+    <h2>Manage Your Profile</h2>
+  </header>
+
+  <section class="profile-section">
+    <h3>Personal Information</h3>
+    <form [formGroup]="profileForm" (ngSubmit)="updateProfile()" class="profile-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" class="form-control">
+        @if (profileForm.get('name')?.invalid && profileForm.get('name')?.touched) {
+          <div class="error-message">Name is required.</div>
+        }
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" class="form-control">
+        @if (profileForm.get('email')?.invalid && profileForm.get('email')?.touched) {
+          <div class="error-message">Valid email is required.</div>
+        }
+      </div>
+      <app-button type="submit" [disabled]="profileForm.invalid" color="primary">Update Profile</app-button>
+    </form>
+  </section>
+
+  <section class="profile-section">
+    <h3>Your Addresses</h3>
+    @if (addresses.length === 0) {
+      <p class="no-addresses">No addresses found. Add one below!</p>
+    } @else {
+      <div class="address-list">
+        @for (address of addresses; track address.id) {
+          <div class="address-card">
+            <p><strong>Label:</strong> {{ address.label }}</p>
+            <p><strong>Address:</strong> {{ address.line }}</p>
+            <div class="address-actions">
+              <label class="default-checkbox">
+                <input type="checkbox" [checked]="address.isDefault" (change)="setDefaultAddress(address)">
+                Make Default
+              </label>
+              <app-button (onClick)="editAddress(address)" color="secondary">Edit</app-button>
+              <app-button (onClick)="deleteAddress(address.id)" color="secondary">Delete</app-button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <h4 class="add-address-heading">{{ editingAddressId ? 'Edit Address' : 'Add New Address' }}</h4>
+    <form [formGroup]="addressForm" (ngSubmit)="editingAddressId ? updateAddress() : addAddress()" class="address-form">
+      <div class="form-group">
+        <label for="addressLine">Address Line</label>
+        <input id="addressLine" type="text" formControlName="line" class="form-control">
+        @if (addressForm.get('line')?.invalid && addressForm.get('line')?.touched) {
+          <div class="error-message">Address line is required.</div>
+        }
+      </div>
+      <div class="form-group">
+        <label for="addressLabel">Label (e.g., Home, Work)</label>
+        <input id="addressLabel" type="text" formControlName="label" class="form-control">
+        @if (addressForm.get('label')?.invalid && addressForm.get('label')?.touched) {
+          <div class="error-message">Label is required.</div>
+        }
+      </div>
+      <div class="form-group checkbox-group">
+        <input id="isDefault" type="checkbox" formControlName="isDefault">
+        <label for="isDefault">Set as Default</label>
+      </div>
+      <div class="form-buttons">
+        <app-button type="submit" [disabled]="addressForm.invalid" color="primary">{{ editingAddressId ? 'Update Address' : 'Add Address' }}</app-button>
+        @if (editingAddressId) {
+          <app-button (onClick)="cancelEdit()" color="secondary">Cancel</app-button>
+        }
+      </div>
+    </form>
+  </section>
+</div>

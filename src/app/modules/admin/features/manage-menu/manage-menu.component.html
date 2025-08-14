@@ -1,0 +1,99 @@
+<div class="manage-menu-container">
+  <h2>Manage Menu Items</h2>
+
+  <div class="restaurant-select-section">
+    <label for="restaurantSelect">Select Restaurant:</label>
+    <select id="restaurantSelect" (change)="onRestaurantSelect($event)">
+      <option value="">-- Select a Restaurant --</option>
+      <option *ngFor="let restaurant of restaurants" [value]="restaurant.id">{{ restaurant.name }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="selectedRestaurantId">
+    <div class="menu-item-form-section">
+      <h3>{{ selectedMenuItem ? 'Edit Menu Item' : 'Add New Menu Item' }}</h3>
+      <form (ngSubmit)="selectedMenuItem ? updateMenuItem() : addMenuItem()">
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" [(ngModel)]="newMenuItem.name" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Category:</label>
+          <input type="text" id="category" name="category" [(ngModel)]="newMenuItem.category">
+        </div>
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <input type="text" id="description" name="description" [(ngModel)]="newMenuItem.description">
+        </div>
+        <div class="form-group">
+          <label for="price">Price:</label>
+          <input type="number" id="price" name="price" [(ngModel)]="newMenuItem.price" required step="0.01">
+        </div>
+        <div class="form-group">
+          <label for="rating">Rating (0-5):</label>
+          <input type="number" id="rating" name="rating" [(ngModel)]="newMenuItem.rating" min="0" max="5" step="0.1">
+        </div>
+        <div class="form-actions">
+          <app-button type="submit">{{ selectedMenuItem ? 'Update Menu Item' : 'Add Menu Item' }}</app-button>
+          <app-button type="button" (onClick)="clearForm()" color="secondary">Clear Form</app-button>
+        </div>
+      </form>
+    </div>
+
+    <div class="menu-item-list-section">
+      <h3>Menu Items</h3>
+      <div *ngIf="menuItems.length === 0; else menuItemTable" class="no-menu-items">
+        <p>No menu items found for this restaurant. Add a new one!</p>
+      </div>
+      <ng-template #menuItemTable>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Rating</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of menuItems">
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.description }}</td>
+              <td>{{ item.price | currency:'USD':'symbol':'1.2-2' }}</td>
+              <td>{{ item.rating }}</td>
+              <td class="table-actions">
+                <app-button (onClick)="editMenuItem(item)" color="primary">Edit</app-button>
+                <app-button (onClick)="deleteMenuItem(item.id)" color="secondary">Delete</app-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </ng-template>
+
+      <div class="pagination-controls">
+        <label for="pageSize">Items per page:</label>
+        <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange(pageSize)">
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+        </select>
+
+        <app-button (onClick)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">Previous</app-button>
+        <span>Page {{ currentPage }} of {{ totalPages }}</span>
+        <app-button (onClick)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">Next</app-button>
+        <span>Total items: {{ totalCount }}</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-info-dialog *ngIf="showInfoDialog" 
+                 [title]="infoDialogTitle" 
+                 [message]="infoDialogMessage" 
+                 (close)="closeInfoDialog()"></app-info-dialog>

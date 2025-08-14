@@ -1,0 +1,130 @@
+<div class="manage-restaurants-container">
+  <h2>Manage Restaurants</h2>
+
+  <div class="restaurant-form-section">
+    <h3>{{ selectedRestaurant ? 'Edit Restaurant' : 'Add New Restaurant' }}</h3>
+
+    <form (ngSubmit)="selectedRestaurant ? updateRestaurant() : addRestaurant()">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"
+          [ngModel]="selectedRestaurant ? selectedRestaurant.name : newRestaurant.name"
+          (ngModelChange)="selectedRestaurant ? selectedRestaurant.name = $event : newRestaurant.name = $event"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"
+          [ngModel]="selectedRestaurant ? selectedRestaurant.email : newRestaurant.email"
+          (ngModelChange)="selectedRestaurant ? selectedRestaurant.email = $event : newRestaurant.email = $event"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="cuisine">Cuisine:</label>
+        <input type="text" id="cuisine" name="cuisine"
+          [ngModel]="selectedRestaurant ? selectedRestaurant.cuisine : newRestaurant.cuisine"
+          (ngModelChange)="selectedRestaurant ? selectedRestaurant.cuisine = $event : newRestaurant.cuisine = $event"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address:</label>
+        <input type="text" id="address" name="address"
+          [ngModel]="selectedRestaurant ? selectedRestaurant.address : newRestaurant.address"
+          (ngModelChange)="selectedRestaurant ? selectedRestaurant.address = $event : newRestaurant.address = $event"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="rating">Rating (0-5):</label>
+        <input type="number" id="rating" name="rating"
+          [ngModel]="selectedRestaurant ? selectedRestaurant.rating : newRestaurant.rating"
+          (ngModelChange)="selectedRestaurant ? selectedRestaurant.rating = $event : newRestaurant.rating = $event"
+          min="0" max="5" step="0.1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact:</label>
+        <input type="text" id="contact" name="contact"
+          [ngModel]="selectedRestaurant ? selectedRestaurant.contact : newRestaurant.contact"
+          (ngModelChange)="selectedRestaurant ? selectedRestaurant.contact = $event : newRestaurant.contact = $event"
+          required>
+      </div>
+
+      <div class="form-actions">
+        <app-button type="submit">{{ selectedRestaurant ? 'Update Restaurant' : 'Add Restaurant' }}</app-button>
+        <app-button type="button" (onClick)="clearForm()" color="secondary">Clear Form</app-button>
+      </div>
+    </form>
+  </div>
+
+  <div class="restaurant-list-section">
+    <h3>All Restaurants</h3>
+
+    <div class="search-section">
+      <input type="text" [ngModel]="searchTerm" (ngModelChange)="onSearchTermChange($event)" placeholder="Search by restaurant name">
+    </div>
+
+    @if (restaurants.length === 0) {
+      <div class="no-restaurants">
+        <p>No restaurants found. Add a new one!</p>
+      </div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Cuisine</th>
+            <th>Address</th>
+            <th>Rating</th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (restaurant of restaurants; track restaurant.id) {
+            <tr>
+              <td>{{ restaurant.id }}</td>
+              <td>{{ restaurant.name }}</td>
+              <td>{{ restaurant.email }}</td>
+              <td>{{ restaurant.cuisine }}</td>
+              <td>{{ restaurant.address }}</td>
+              <td>{{ restaurant.rating }}</td>
+              <td>{{ restaurant.contact }}</td>
+              <td class="table-actions">
+                <app-button (onClick)="editRestaurant(restaurant)" color="primary">Edit</app-button>
+                <app-button (onClick)="deleteRestaurant(restaurant.id)" color="secondary">Delete</app-button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    <div class="pagination-controls">
+      <label for="pageSize">Items per page:</label>
+      <select id="pageSize" [(ngModel)]="pageSize" (change)="onPageSizeChange(pageSize)">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+      </select>
+
+      <app-button (onClick)="onPageChange(currentPage - 1)" [disabled]="currentPage === 1">Previous</app-button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <app-button (onClick)="onPageChange(currentPage + 1)" [disabled]="currentPage === totalPages">Next</app-button>
+      <span>Total items: {{ totalCount }}</span>
+    </div>
+  </div>
+</div>
+
+@if (showInfoDialog) {
+  <app-info-dialog
+    [title]="infoDialogTitle"
+    [message]="infoDialogMessage"
+    (close)="closeInfoDialog()">
+  </app-info-dialog>
+}

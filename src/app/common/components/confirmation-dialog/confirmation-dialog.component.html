@@ -1,0 +1,9 @@
+<div class="dialog-overlay" *ngIf="show">
+  <div class="dialog-content">
+    <p>{{ message }}</p>
+    <div class="dialog-actions">
+      <app-button (onClick)="onConfirm(true)" color="primary">Yes</app-button>
+      <app-button (onClick)="onConfirm(false)" color="secondary">No</app-button>
+    </div>
+  </div>
+</div>

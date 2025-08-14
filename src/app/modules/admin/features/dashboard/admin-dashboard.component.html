@@ -1,0 +1,47 @@
+<div class="admin-dashboard-container">
+  <h2>Admin Dashboard</h2>
+
+  <div class="summary-cards">
+    <div class="card">
+      <h3>Total Users</h3>
+      <p>{{ totalUsers }}</p>
+    </div>
+    <div class="card">
+      <h3>Total Restaurants</h3>
+      <p>{{ totalRestaurants }}</p>
+    </div>
+    <div class="card">
+      <h3>Pending Orders</h3>
+      <p>{{ pendingOrders }}</p>
+    </div>
+    <div class="card">
+      <h3>Total Orders</h3>
+      <p>{{ totalOrders }}</p>
+    </div>
+  </div>
+
+  <div class="recent-activity">
+    <h3>Pending Orders</h3>
+    <ul *ngIf="pendingOrdersList.length > 0; else noPendingOrders">
+      <li *ngFor="let order of pendingOrdersList">
+        <span>{{ order.message }}</span>
+        <span class="activity-time">{{ order.time }}</span>
+      </li>
+    </ul>
+    <ng-template #noPendingOrders>
+      <p>No pending orders.</p>
+    </ng-template>
+    <div class="view-all-link">
+      <a routerLink="../manage-orders">View All Orders</a>
+    </div>
+  </div>
+
+  <div class="quick-links">
+    <h3>Quick Links</h3>
+    <app-button routerLink="../manage-users">Manage Users</app-button>
+    <app-button routerLink="../manage-restaurants">Manage Restaurants</app-button>
+    <app-button routerLink="../manage-orders">Manage Orders</app-button>
+    <app-button routerLink="../manage-coupons">Manage Coupons</app-button>
+    <app-button routerLink="../manage-menu">Manage Menu</app-button>
+  </div>
+</div>

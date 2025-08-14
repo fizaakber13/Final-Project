@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <a class="navbar-brand" routerLink="/user/dashboard">
+    <img src="assets/image.png" alt="Zuppr Logo" class="navbar-logo">
+  </a>
+  <div class="navbar-links">
+    <a routerLink="/user/browse-restaurants" routerLinkActive="active">Restaurants</a>
+    <a routerLink="/user/view-cart" routerLinkActive="active">Cart</a>
+    <a routerLink="/user/view-orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/user/profile" routerLinkActive="active">Profile</a>
+    <a routerLink="/user/contact-support" routerLinkActive="active">Support</a>
+    <a (click)="logout()" class="logout-link">Logout</a>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+<app-footer></app-footer>

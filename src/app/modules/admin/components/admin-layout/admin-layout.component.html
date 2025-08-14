@@ -1,0 +1,22 @@
+<div class="admin-dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Admin Panel</h3>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a routerLink="/admin/dashboard" routerLinkActive="active"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+        <li><a routerLink="/admin/manage-restaurants" routerLinkActive="active"><i class="fas fa-utensils"></i><span>Manage Restaurants</span></a></li>
+        <li><a routerLink="/admin/manage-users" routerLinkActive="active"><i class="fas fa-users-cog"></i><span>Manage Users</span></a></li>
+        <li><a routerLink="/admin/manage-orders" routerLinkActive="active"><i class="fas fa-receipt"></i><span>Manage Orders</span></a></li>
+        <li><a routerLink="/admin/manage-coupons" routerLinkActive="active"><i class="fas fa-tags"></i><span>Manage Coupons</span></a></li>
+        <li><a routerLink="/admin/manage-menu" routerLinkActive="active"><i class="fas fa-list-alt"></i><span>Manage Menu</span></a></li>
+        <li><a routerLink="/admin/profile" routerLinkActive="active"><i class="fas fa-user-cog"></i><span>Profile</span></a></li>
+        <li><a (click)="logout()" class="logout-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

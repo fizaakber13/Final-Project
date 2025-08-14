@@ -1,0 +1,30 @@
+<div class="browse-restaurants-container">
+  <header class="browse-restaurants-header">
+    <h2>Browse Restaurants</h2>
+  </header>
+
+  @if (restaurants.length === 0) {
+    <div class="no-restaurants-found">
+      <p>No restaurants found.</p>
+    </div>
+  }
+
+  <div class="restaurant-cards-grid">
+    @for (restaurant of restaurants; track restaurant.id) {
+      <div class="restaurant-card">
+        <h3>{{ restaurant.name }}</h3>
+        <p><strong>Cuisine:</strong> {{ restaurant.cuisine }}</p>
+        <p><strong>Address:</strong> {{ restaurant.address }}</p>
+        <p><strong>Rating:</strong> {{ restaurant.rating }} <span class="star-icon">&#9733;</span></p>
+        
+        <div class="expanded-details">
+          <p><strong>Email:</strong> {{ restaurant.email }}</p>
+          <p><strong>Contact:</strong> {{ restaurant.contact }}</p>
+          <div class="expanded-actions">
+            <app-button (onClick)="viewMenu(restaurant.id)" color="primary">View Menu</app-button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

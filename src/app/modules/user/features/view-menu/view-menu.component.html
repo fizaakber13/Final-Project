@@ -1,0 +1,36 @@
+<div class="view-menu-container">
+  <header class="browse-restaurants-header">
+    <h2>{{ restaurantName }} - Menu</h2>
+  </header>
+
+  @if (menuItems.length === 0) {
+    <div class="no-menu-items">
+      <p>No menu items found for this restaurant.</p>
+    </div>
+  }
+
+  <div class="menu-items-grid">
+    @for (item of menuItems; track item.id) {
+      <div class="menu-item-card">
+        <h3>{{ item.name }}</h3>
+        <p class="category">{{ item.category }}</p>
+        <p class="description">{{ item.description }}</p>
+        <div class="item-footer">
+          <span class="price">{{ item.price | currency:'INR':'symbol':'1.2-2' }}</span>
+          <span class="rating">{{ item.rating }} <span class="star-icon">&#9733;</span></span>
+        </div>
+        <div class="add-to-cart-section">
+          @if (item.quantityInCart === 0) {
+            <app-button (onClick)="addToCart(item)" color="primary">Add to Cart</app-button>
+          } @else {
+            <div class="quantity-selector">
+              <app-button (onClick)="decreaseQuantity(item)" color="secondary">-</app-button>
+              <span class="quantity-display">{{ item.quantityInCart }}</span>
+              <app-button (onClick)="increaseQuantity(item)" color="primary">+</app-button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,70 @@
+:host {
+  display: inline-block;
+  font-family: 'Poppins', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+.btn {
+  background-color: #eef0f4;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  letter-spacing: 0.5px;
+}
+
+/* Primary button styles */
+.btn-primary {
+  color: #5b6a82;
+  box-shadow: 6px 6px 12px #c5c7ce, -6px -6px 12px #ffffff;
+}
+
+.btn-primary:hover {
+  box-shadow: 4px 4px 8px #c5c7ce, -4px -4px 8px #ffffff;
+}
+
+.btn-primary:focus, .btn-primary.focus {
+  outline: none;
+  box-shadow: inset 3px 3px 6px #c5c7ce, inset -3px -3px 6px #ffffff;
+}
+
+.btn-primary.disabled, .btn-primary:disabled {
+  color: rgba(91, 106, 130, 0.6); /* Lighter color */
+  background-color: #e0e2e6; /* Lighter background */
+  box-shadow: 6px 6px 12px rgba(197, 199, 206, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.4); /* Reduced opacity shadow */
+  cursor: not-allowed;
+  
+}
+
+/* Secondary button styles */
+.btn-secondary {
+  color: white;
+  background-color: #dc3545; /* Red for danger */
+  border: 2px solid #dc3545;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background-color: #c82333;
+  border-color: #c82333;
+}
+
+.btn-secondary:focus, .btn-secondary.focus {
+  outline: none;
+  background-color: #c82333;
+  border-color: #c82333;
+  box-shadow: inset 2px 2px 4px #a71d2a, inset -2px -2px 4px #ff4d5d;
+}
+
+.btn-secondary.disabled, .btn-secondary:disabled {
+  color: #9da8ba;
+  background-color: transparent;
+  border-color: #e4e6eb;
+  cursor: not-allowed;
+}
+ 

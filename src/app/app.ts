@@ -1,11 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { ConfirmationDialogService } from './common/services/confirmation-dialog.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
-  standalone: false,
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
+  standalone:false
 })
 export class App {
-  protected readonly title = signal('Zuppr');
+  title = 'FoodDeliveryFrontend';
+
+  constructor(public confirmationDialogService: ConfirmationDialogService) { }
 }
